@@ -5,7 +5,7 @@ import type { Item } from '../shared/schemas'
 import { createApp } from './app'
 import { createMemoryStore } from './store'
 
-const seed = JSON.parse(readFileSync('data/seed.json', 'utf-8')) as Item[]
+const seed = JSON.parse(readFileSync(new URL('../../data/seed.json', import.meta.url), 'utf-8')) as Item[]
 const store = createMemoryStore(seed) // Aufgabe 4: durch SqliteStore ersetzen
 
 const app = createApp(store)

@@ -6,7 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "dev": "concurrently -n api,web -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
-    "dev:server": "tsx watch src/server/index.ts",
+    "dev:server": "node --import tsx --watch src/server/index.ts",
     "dev:client": "vite",
     "build": "vite build",
     "build:static": "vite build --mode static",
