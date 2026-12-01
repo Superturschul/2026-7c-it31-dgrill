@@ -36,11 +36,17 @@ const KEY = 'kepler-fullstack-items'
 function load(): Item[] {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return JSON.parse(raw) as Item[]
+    if (raw) {
+      return (JSON.parse(raw) as Item[]).map((item) => ({
+        ...item,
+        dueDate: item.dueDate ?? '',
+        rating: item.rating ?? 3,
+      }))
+    }
   } catch {
     /* localStorage nicht verfügbar (z. B. Privatmodus) -> Demodaten */
   }
-  return seed as Item[]
+  return (seed as Item[]).map((item) => ({ ...item, dueDate: item.dueDate ?? '', rating: item.rating ?? 3 }))
 }
 
 function save(items: Item[]) {

@@ -8,6 +8,7 @@ export const itemInput = z.object({
   category: z.string().trim().min(1).max(40).default('Allgemein'),
   note: z.string().trim().max(500).default(''),
   dueDate: z.string().trim().max(10).default(''),
+  rating: z.number().int().min(1).max(5).default(3),
 })
 
 export const itemPatch = z.object({
@@ -15,6 +16,7 @@ export const itemPatch = z.object({
   category: z.string().trim().min(1).max(40).optional(),
   note: z.string().trim().max(500).optional(),
   dueDate: z.string().trim().max(10).optional(),
+  rating: z.number().int().min(1).max(5).optional(),
   done: z.boolean().optional(),
 })
 
@@ -26,7 +28,8 @@ export interface Item {
   title: string
   category: string
   note: string
-  dueDate?: string
+  dueDate: string
+  rating: number
   done: boolean
   createdAt: string
 }

@@ -22,6 +22,8 @@ npm run dev
 * `snippets/` – Referenzlösungen zu jeder Aufgabe (erst selbst versuchen!).
 * `AGENTS.md` – Regeln für KI-Agenten (Antigravity, Cline, Jules, AI Studio).
 
+Das Backend speichert Einträge dauerhaft in `data/app.db`. Beim Start werden ausstehende Migrationen aus `drizzle/` angewendet; die lokale Datenbankdatei ist von Git ausgeschlossen.
+
 ## Befehle
 
 * `npm run dev` – Entwicklung · `npm test` – Tests · `npm run typecheck` – TypeScript prüfen

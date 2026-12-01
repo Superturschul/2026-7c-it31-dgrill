@@ -7,6 +7,8 @@ export function App() {
   const [error, setError] = useState('')
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState('')
+  const [dueDate, setDueDate] = useState('')
+  const [rating, setRating] = useState(3)
 
   function showError(reason: unknown) {
     setError(reason instanceof Error ? reason.message : 'Ein unerwarteter Fehler ist aufgetreten.')
@@ -23,10 +25,12 @@ export function App() {
     event.preventDefault()
     setError('')
     try {
-      const item = await api.create({ title, category, note: '', dueDate: '' })
+      const item = await api.create({ title, category, note: '', dueDate, rating })
       setItems((current) => [...current, item])
       setTitle('')
       setCategory('')
+      setDueDate('')
+      setRating(3)
     } catch (reason) {
       showError(reason)
     }
@@ -36,6 +40,16 @@ export function App() {
     setError('')
     try {
       const updated = await api.update(item.id, { done: !item.done })
+      setItems((current) => current.map((entry) => (entry.id === updated.id ? updated : entry)))
+    } catch (reason) {
+      showError(reason)
+    }
+  }
+
+  async function updateRating(item: Item, value: number) {
+    setError('')
+    try {
+      const updated = await api.update(item.id, { rating: value })
       setItems((current) => current.map((entry) => (entry.id === updated.id ? updated : entry)))
     } catch (reason) {
       showError(reason)
@@ -91,6 +105,27 @@ export function App() {
               class="w-full rounded-md border border-slate-300 px-3 py-2 text-base font-normal text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
             />
           </label>
+          <label class="space-y-1 text-sm font-medium text-slate-700">
+            Abgabetermin
+            <input
+              type="date"
+              value={dueDate}
+              onInput={(event) => setDueDate(event.currentTarget.value)}
+              class="w-full rounded-md border border-slate-300 px-3 py-2 text-base font-normal text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            />
+          </label>
+          <label class="space-y-1 text-sm font-medium text-slate-700">
+            Bewertung (1–5)
+            <select
+              value={rating}
+              onChange={(event) => setRating(Number(event.currentTarget.value))}
+              class="w-full rounded-md border border-slate-300 px-3 py-2 text-base font-normal text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            >
+              {[1, 2, 3, 4, 5].map((value) => (
+                <option value={value}>{value}</option>
+              ))}
+            </select>
+          </label>
         </div>
         <button
           type="submit"
@@ -107,6 +142,21 @@ export function App() {
               <span class="text-xs font-semibold uppercase tracking-wide text-indigo-700">{item.category}</span>
               <h2 class={`font-semibold ${item.done ? 'text-slate-500 line-through' : 'text-slate-900'}`}>{item.title}</h2>
               {item.note && <p class="text-sm text-slate-600">{item.note}</p>}
+              {item.dueDate && <p class="text-sm text-slate-600">Abgabe: {item.dueDate}</p>}
+              <label class="flex items-center gap-2 text-sm text-slate-700">
+                Bewertung
+                <select
+                  aria-label={`Bewertung für "${item.title}"`}
+                  value={item.rating}
+                  onChange={(event) => void updateRating(item, Number(event.currentTarget.value))}
+                  class="rounded-md border border-slate-300 px-2 py-1 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                >
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <option value={value}>{value}</option>
+                  ))}
+                </select>
+                / 5
+              </label>
               <label class="flex items-center gap-2 pt-2 text-sm text-slate-700">
                 <input
                   type="checkbox"
