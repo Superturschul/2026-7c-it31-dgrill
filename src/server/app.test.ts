@@ -6,7 +6,7 @@ describe('API', () => {
   const app = () =>
     createApp(
       createMemoryStore([
-        { id: 1, title: 'Test', category: 'A', note: '', dueDate: '', rating: 3, done: false, createdAt: '2026-01-01T00:00:00.000Z' },
+        { id: 1, title: 'Test', category: 'A', note: '', dueDate: '', done: false, createdAt: '2026-01-01T00:00:00.000Z' },
       ]),
     )
 
@@ -20,6 +20,27 @@ describe('API', () => {
     const res = await app().request('/api/items')
     const body = (await res.json()) as unknown[]
     expect(body).toHaveLength(1)
+  })
+
+  it('POST /api/items akzeptiert gültige Abgabetermine im Format TT.MM.JJ', async () => {
+    const res = await app().request('/api/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Test', category: 'A', dueDate: '29.02.24' }),
+    })
+
+    expect(res.status).toBe(201)
+    await expect(res.json()).resolves.toMatchObject({ dueDate: '29.02.24' })
+  })
+
+  it('POST /api/items lehnt ungültige Abgabetermine ab', async () => {
+    const res = await app().request('/api/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Test', category: 'A', dueDate: '31.02.26' }),
+    })
+
+    expect(res.status).toBe(400)
   })
 
   // TODO Aufgabe 5: Schreibe Tests für POST (201 + 400 bei leerem Titel), PATCH und DELETE.

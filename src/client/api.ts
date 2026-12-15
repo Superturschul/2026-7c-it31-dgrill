@@ -40,13 +40,12 @@ function load(): Item[] {
       return (JSON.parse(raw) as Item[]).map((item) => ({
         ...item,
         dueDate: item.dueDate ?? '',
-        rating: item.rating ?? 3,
       }))
     }
   } catch {
     /* localStorage nicht verfügbar (z. B. Privatmodus) -> Demodaten */
   }
-  return (seed as Item[]).map((item) => ({ ...item, dueDate: item.dueDate ?? '', rating: item.rating ?? 3 }))
+  return (seed as Item[]).map((item) => ({ ...item, dueDate: item.dueDate ?? '' }))
 }
 
 function save(items: Item[]) {

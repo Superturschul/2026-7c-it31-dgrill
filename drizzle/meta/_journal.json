@@ -15,6 +15,13 @@
       "when": 1796112555339,
       "tag": "0001_regular_bloodaxe",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797318733644,
+      "tag": "0002_dazzling_moondragon",
+      "breakpoints": true
     }
   ]
 }
